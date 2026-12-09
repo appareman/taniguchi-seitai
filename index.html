@@ -29,19 +29,19 @@
 <style>
   /*
     色の表(この6色+ボタンのホバーだけを使う)
-      背景 #f3eee4 / カード・紙 #fbf8f1 / 文字 #2a2420 / 補助の文字 #7a6e60 / 線 #d8cdbb
+      背景 #f3eee4 / カード・紙 #fbf8f1 / 文字 #2a2420 / 補助の文字 #4a4036 / 線 #d8cdbb
       朱 #a63a2a は差し色だけ(見出しの縦棒・看板のTEL・カレンダーの休診日)
     文字の決まり
       大きさ:h1 clamp(26px, 6vw, 40px) / h2 24px / h3 18px / 本文 16px / 補足 14px
       太さ:本文 500 / 見出し・ボタン・強調 700
       行間:本文 1.9 / 見出し 1.5
-      文字の間隔:見出し 0.06em / 本文 0.02em / 看板の名前だけ 0.2em
+      文字の間隔:見出し 0.04em / 本文・タグ・ボタン 0.02em / 看板の名前だけ 0.2em
   */
   :root {
     --bg: #f3eee4;
     --paper: #fbf8f1;
     --ink: #2a2420;
-    --muted: #7a6e60;
+    --muted: #4a4036;
     --line: #d8cdbb;
     --accent: #a63a2a;
     --btn-hover: #4a3d33;
@@ -50,7 +50,7 @@
     --fs-h3: 18px;
     --fs-body: 16px;
     --fs-small: 14px;
-    --ls-head: .06em;
+    --ls-head: .04em;
     --ls-body: .02em;
     --r: 5px;
   }
@@ -241,7 +241,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">岩国市 南岩国町 ／ 整体</p>
-        <h1><span class="nowrap">からだを、</span><span class="nowrap">ていねいに整える。</span></h1>
+        <h1>からだを整える。</h1>
         <p class="lead">日曜も営業しています。お店の前に駐車場があるので、お車でもお越しいただけます。</p>
         <ul class="badges">
           <li>休診日は毎週火曜日</li>
