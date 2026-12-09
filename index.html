@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>谷口整体|岩国市南岩国町の整体|日曜も営業・駐車場あり</title>
-<meta name="description" content="山口県岩国市南岩国町の整体、谷口整体です。足ツボもあります。受付 9:00〜12:00・13:00〜18:00、休診日は毎週火曜日(日曜も営業)。店の前に駐車場があります。ご予約はお電話(0827-32-2500)で。">
+<title>谷口整体|岩国市南岩国町の整体院|日曜営業・駐車場あり</title>
+<meta name="description" content="山口県岩国市南岩国町の整体院、谷口整体。足ツボも承っております。受付 9:00〜12:00・13:00〜18:00、毎週火曜休診(日曜営業)。店前駐車場あり。完全予約制、ご予約はお電話(0827-32-2500)にて。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
@@ -30,9 +30,9 @@
   /*
     色の表(この6色+ボタンのホバーだけを使う)
       背景 #f3eee4 / カード・紙 #fbf8f1 / 文字 #2a2420 / 補助の文字 #4a4036 / 線 #d8cdbb
-      朱 #a63a2a は差し色だけ(見出しの縦棒・カレンダーの休診日)
+      朱 #a63a2a は差し色だけ(見出しの縦棒・看板のTEL・カレンダーの休診日)
       電話ボタン:背景 朱 #8f3123・文字 白・ホバー #752719
-      看板:塗り #4a3326・文字 クリーム #f3eee4・内側に細い二重線
+      看板:地 #fbf8f1・枠 1.5px #2a2420・角丸4px・文字 #2a2420・TEL 朱・内側に細い二重線 #d8cdbb
     文字の決まり
       大きさ:h1 clamp(26px, 6vw, 40px) / h2 24px / h3 18px / 本文 16px / 補足 14px
       太さ:本文 500 / 見出し・ボタン・強調 700
@@ -48,8 +48,6 @@
     --accent: #a63a2a;
     --btn: #8f3123;
     --btn-hover: #752719;
-    --sign: #4a3326;
-    --cream: #f3eee4;
     --fs-h1: clamp(26px, 6vw, 40px);
     --fs-h2: 24px;
     --fs-h3: 18px;
@@ -114,11 +112,11 @@
 
   /* 看板(実際の看板の文言のとおり) */
   .hero-art { display: flex; justify-content: center; }
-  .signboard { position: relative; background: var(--sign); color: var(--cream); border-radius: 14px; padding: 30px 26px 28px; width: 100%; max-width: 380px; text-align: center; }
-  .signboard::before { content: ""; position: absolute; inset: 8px; border: 3px double rgba(243,238,228,.4); border-radius: 8px; pointer-events: none; }
-  .signboard .sb-name { font-size: var(--fs-h1); white-space: nowrap; font-weight: 700; line-height: 1.5; letter-spacing: .2em; margin: 0 0 14px; padding: 0 0 12px .2em; border-bottom: 1px solid rgba(243,238,228,.3); }
+  .signboard { position: relative; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 30px 26px 28px; width: 100%; max-width: 380px; text-align: center; }
+  .signboard::before { content: ""; position: absolute; inset: 8px; border: 3px double var(--line); border-radius: 2px; pointer-events: none; }
+  .signboard .sb-name { font-size: var(--fs-h1); white-space: nowrap; font-weight: 700; line-height: 1.5; letter-spacing: .2em; margin: 0 0 14px; padding: 0 0 12px .2em; border-bottom: 1px solid var(--line); }
   .signboard p { margin: 0; font-size: var(--fs-body); }
-  .signboard .sb-tel { margin-top: 12px; font-size: var(--fs-h3); white-space: nowrap; font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--cream); }
+  .signboard .sb-tel { margin-top: 12px; font-size: var(--fs-h3); white-space: nowrap; font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--accent); }
   .sb-caption { text-align: center; font-size: var(--fs-small); color: var(--muted); margin: 10px 0 0; }
 
   section { padding: 56px 0 8px; }
@@ -226,16 +224,16 @@
 </head>
 <body>
 
-<div id="draft-banner">※ これは制作見本(ドラフト)のページです。内容は確認中です。</div>
+<div id="draft-banner">※ 本ページは制作見本(ドラフト)です。内容は確認中です。</div>
 
 <header class="site">
   <div class="wrap header-in">
     <a href="#top" class="logo"><span class="seal" aria-hidden="true">整</span>谷口整体</a>
     <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav"><span></span><span></span><span></span></button>
     <nav class="global" id="global-nav" aria-label="メインメニュー">
-      <a href="#menu">メニュー・料金</a>
+      <a href="#menu">施術・料金</a>
       <a href="#faq">よくある質問</a>
-      <a href="#hours">営業時間</a>
+      <a href="#hours">営業時間・休診日</a>
       <a href="#access">アクセス</a>
     </nav>
     <a class="tel-head" href="tel:0827322500">電話 0827-32-2500</a>
@@ -246,16 +244,16 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">岩国市 南岩国町 ／ 整体</p>
+        <p class="eyebrow">岩国市南岩国町 ／ 整体院</p>
         <h1>からだを整える。</h1>
-        <p class="lead">日曜も営業しています。お店の前に駐車場があるので、お車でもお越しいただけます。</p>
+        <p class="lead">日曜も営業。店前に駐車場がございます。お車でもお越しいただけます。</p>
         <ul class="badges">
-          <li>休診日は毎週火曜日</li>
-          <li>日曜も営業</li>
-          <li>駐車場あり(店前)</li>
+          <li>毎週火曜休診</li>
+          <li>日曜営業</li>
+          <li>店前駐車場あり</li>
         </ul>
-        <a class="btn" href="tel:0827322500">電話で予約する <span class="nw">0827-32-2500</span></a>
-        <p class="btn-note">要予約です。ご予約は、お電話でお願いします。</p>
+        <a class="btn" href="tel:0827322500">電話で予約 <span class="nw">0827-32-2500</span></a>
+        <p class="btn-note">完全予約制です。ご予約はお電話にて承ります。</p>
       </div>
       <div class="hero-art" aria-label="谷口整体の看板と同じ案内">
         <div>
@@ -266,7 +264,7 @@
             <p>(要電話予約)</p>
             <p class="sb-tel">TEL 0827-32-2500</p>
           </div>
-          <p class="sb-caption">お店の前の看板が目印です</p>
+          <p class="sb-caption">店頭の看板が目印です。</p>
         </div>
       </div>
     </div>
@@ -275,19 +273,19 @@
   <div class="about">
     <div class="wrap">
       <h2>谷口整体について</h2>
-      <p class="lead-p">岩国市・南岩国町にある、整体のお店です。足ツボもあります。からだの状態やお悩みをうかがいながら、おひとりずつ、ゆっくり進めます。ご相談だけでも、お気軽にどうぞ。</p>
+      <p class="lead-p">岩国市南岩国町の整体院です。足ツボも承っております。お身体の状態やお悩みを伺い、一人ひとりに合わせて丁寧に施術いたします。ご相談のみでもお受けします。</p>
       <div class="points">
         <div class="point">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="22" rx="2" fill="none" stroke="#2a2420" stroke-width="2.2"/><path d="M8 17 H32" stroke="#2a2420" stroke-width="2.2"/><path d="M15 7 V13 M25 7 V13" stroke="#2a2420" stroke-width="2.2"/></svg>
-          <div><b>日曜も営業</b><span>休診日は毎週火曜日です</span></div>
+          <div><b>日曜営業</b><span>毎週火曜日休診</span></div>
         </div>
         <div class="point">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="#2a2420" stroke-width="2.2"/><path d="M16 27 V14 H21.5 A3.5 3.5 0 0 1 21.5 21 H16" fill="none" stroke="#2a2420" stroke-width="2.2" stroke-linejoin="round"/></svg>
-          <div><b>駐車場あり</b><span>お店の前に停められます</span></div>
+          <div><b>駐車場あり</b><span>店前に駐車可</span></div>
         </div>
         <div class="point">
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 10 C13 22 18 29 30 29 L30 24.5 L24.5 22.5 L22.5 24.5 C19 23.5 16.5 21 15.5 17.5 L17.5 15.5 L15.5 10 Z" fill="none" stroke="#2a2420" stroke-width="2.2" stroke-linejoin="round"/></svg>
-          <div><b>要予約(お電話で)</b><span class="nw">0827-32-2500</span></div>
+          <div><b>完全予約制(電話)</b><span class="nw">0827-32-2500</span></div>
         </div>
       </div>
     </div>
@@ -295,7 +293,7 @@
 
   <section id="menu">
     <div class="wrap">
-      <h2>メニュー・料金</h2>
+      <h2>施術・料金</h2>
       <div class="menus">
         <div class="menu">
           <h3>整体(全身)</h3>
@@ -306,12 +304,12 @@
             <tr><th>高校生</th><td>4,000<small>円</small></td></tr>
             <tr><th>中学生</th><td>3,000<small>円</small></td></tr>
           </table>
-          <p>からだ全体のバランスを見ながら、ゆっくり整えます。</p>
+          <p>全身の状態を確認しながら、丁寧に施術いたします。</p>
         </div>
         <div class="menu">
-          <h3>足ツボもあります</h3>
-          <p class="meta">お電話でご相談ください</p>
-          <p>足の裏をじっくりほぐします。</p>
+          <h3>足ツボ</h3>
+          <p class="meta">料金はお電話にてお問い合わせください</p>
+          <p>足裏を中心に施術いたします。</p>
         </div>
       </div>
     </div>
@@ -322,28 +320,28 @@
       <h2>よくあるご質問</h2>
       <div class="faq">
         <details open>
-          <summary>日曜もやっていますか?</summary>
-          <p>はい、日曜も営業しています。休診日は毎週火曜日です。</p>
+          <summary>日曜も営業していますか?</summary>
+          <p>日曜も営業しております。休診日は毎週火曜日です。</p>
         </details>
         <details>
           <summary>料金はいくらですか?</summary>
-          <p>整体(約60分)は、初回6,000円、2回目以降5,000円です。高校生は4,000円、中学生は3,000円です。足ツボは、お電話でご相談ください。</p>
+          <p>整体(約60分)は初回6,000円、2回目以降5,000円です。高校生4,000円、中学生3,000円です。足ツボの料金はお電話にてお問い合わせください。</p>
         </details>
         <details>
           <summary>予約は必要ですか?</summary>
-          <p>はい、要予約です。お電話(<a class="nw" href="tel:0827322500">0827-32-2500</a>)でお願いします。</p>
+          <p>完全予約制です。お電話(<a class="nw" href="tel:0827322500">0827-32-2500</a>)にて承ります。</p>
         </details>
         <details>
           <summary>駐車場はありますか?</summary>
-          <p>あります。お店の前に停められます。</p>
+          <p>店前に駐車場がございます。</p>
         </details>
         <details>
-          <summary>足ツボもありますか?</summary>
-          <p>はい、足ツボもあります。お電話でご相談ください。</p>
+          <summary>足ツボの施術はありますか?</summary>
+          <p>承っております。詳細はお電話にてお問い合わせください。</p>
         </details>
         <details>
-          <summary>お休みの日は、いつですか?</summary>
-          <p>毎週火曜日が休診です。そのほかにも、お休みをいただくことがあります。お休みは、下のカレンダーでご確認ください。</p>
+          <summary>休診日はいつですか?</summary>
+          <p>毎週火曜日です。所用や年末年始等により、臨時休診となる場合がございます。休診日は下記のカレンダーにてご確認ください。</p>
         </details>
       </div>
     </div>
@@ -351,22 +349,22 @@
 
   <section id="hours">
     <div class="wrap">
-      <h2>営業時間・お休み</h2>
+      <h2>営業時間・休診日</h2>
       <div class="stack">
         <div class="panel">
           <table class="hours">
             <tr><th>営業日</th><td>月・水〜日(日曜も営業)</td></tr>
             <tr><th>休診日</th><td>毎週火曜日</td></tr>
             <tr><th>受付時間</th><td><span class="nw">9:00〜12:00</span> / <span class="nw">13:00〜18:00</span></td></tr>
-            <tr><th>ご予約</th><td>要予約(お電話で)</td></tr>
+            <tr><th>ご予約</th><td>完全予約制(お電話にて)</td></tr>
           </table>
-          <p class="note">火曜日のほかにも、お休みをいただくことがあります。お正月も、お休みをいただく場合があります。お休みは、カレンダーでご確認ください。</p>
+          <p class="note">所用や年末年始等により、火曜日以外も休診となる場合がございます。休診日はカレンダーにてご確認ください。</p>
         </div>
         <div>
           <div class="cal-wrap" id="cal-wrap"></div>
           <div class="legend" id="cal-legend">
-            <span><i style="background:var(--accent)"></i>お休み</span>
-            <span><i style="outline:2px solid var(--ink);outline-offset:-2px"></i>今日</span>
+            <span><i style="background:var(--accent)"></i>休診日</span>
+            <span><i style="outline:2px solid var(--ink);outline-offset:-2px"></i>本日</span>
           </div>
           <p class="note" id="cal-note">毎週火曜日は休診です。</p>
         </div>
@@ -383,11 +381,11 @@
             <dt>名称</dt><dd>谷口整体</dd>
             <dt>住所</dt><dd>〒740-0034<br>山口県岩国市南岩国町4丁目90-5</dd>
             <dt>電話</dt><dd><a class="nw" href="tel:0827322500">0827-32-2500</a></dd>
-            <dt>予約</dt><dd>要予約(お電話で)</dd>
+            <dt>予約</dt><dd>完全予約制(お電話にて)</dd>
             <dt>受付</dt><dd>営業日:月・水〜日<br><span class="nw">9:00〜12:00</span> / <span class="nw">13:00〜18:00</span><br>休診日:毎週火曜日</dd>
-            <dt>駐車場</dt><dd>あり(お店の前)</dd>
+            <dt>駐車場</dt><dd>あり(店前)</dd>
           </dl>
-          <p class="note" style="margin-top:14px"><a href="https://www.google.com/maps/place/%E8%B0%B7%E5%8F%A3%E6%95%B4%E4%BD%93/@34.1314446,132.1962779,17z" target="_blank" rel="noopener">Googleマップで見る</a></p>
+          <p class="note" style="margin-top:14px"><a href="https://www.google.com/maps/place/%E8%B0%B7%E5%8F%A3%E6%95%B4%E4%BD%93/@34.1314446,132.1962779,17z" target="_blank" rel="noopener">Googleマップで開く</a></p>
         </div>
         <iframe class="map" title="谷口整体の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q=%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%B2%A9%E5%9B%BD%E5%B8%82%E5%8D%97%E5%B2%A9%E5%9B%BD%E7%94%BA4%E4%B8%81%E7%9B%AE90-5%20%E8%B0%B7%E5%8F%A3%E6%95%B4%E4%BD%93&output=embed&hl=ja"></iframe>
@@ -404,7 +402,7 @@
   </div>
 </footer>
 
-<a class="callbar" href="tel:0827322500">電話で予約する <span class="nw">0827-32-2500</span><small>受付 9:00〜12:00・13:00〜18:00(火曜休診)</small></a>
+<a class="callbar" href="tel:0827322500">電話で予約 <span class="nw">0827-32-2500</span><small>受付 9:00〜12:00・13:00〜18:00(火曜休診)</small></a>
 
 <script>
   // ─── お休みの表示のしかた(どちらか) ───
@@ -426,9 +424,9 @@
         + '&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=MONTH&color=%23a63a2a'
         + '&src=' + encodeURIComponent(GOOGLE_CALENDAR_ID);
       wrap.style.display = 'block';
-      wrap.innerHTML = '<iframe class="gcal" title="お休みのカレンダー" loading="lazy" src="' + src + '"></iframe>';
+      wrap.innerHTML = '<iframe class="gcal" title="休診日のカレンダー" loading="lazy" src="' + src + '"></iframe>';
       document.getElementById('cal-legend').style.display = 'none';
-      document.getElementById('cal-note').textContent = 'お休みの日は、カレンダーに表示されます。';
+      document.getElementById('cal-note').textContent = '休診日はカレンダーに表示しております。';
       return;
     }
 
@@ -466,7 +464,7 @@
     wrap.innerHTML = month(y, m) + month(ny, nm);
 
     if (CLOSED_DATES.length) {
-      document.getElementById('cal-note').textContent = '色がついている日は、お休みです(毎週火曜日と、そのほかのお休み)。';
+      document.getElementById('cal-note').textContent = '色付きの日は休診日です(毎週火曜日および臨時休診)。';
     }
   })();
   // ─── スマホのメニュー(三本線のボタン) ───
