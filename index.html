@@ -45,6 +45,7 @@
     --ink: #2a2420;
     --muted: #4a4036;
     --line: #d8cdbb;
+    --off: #b5a994;    /* 営業時間の表の「／ 休診」 */
     --accent: #a63a2a;
     --btn: #8f3123;
     --btn-hover: #752719;
@@ -155,9 +156,18 @@
   .faq details p { margin: 0 0 16px; padding: 12px 0 0 26px; border-top: 1px solid var(--line); color: var(--muted); }
 
   .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
-  table.hours { width: 100%; border-collapse: collapse; }
-  table.hours th, table.hours td { text-align: left; padding: 10px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.hours th { width: 6em; font-weight: 500; color: var(--muted); }
+  /* 曜日ごとの営業時間の表(● 営業 / ／ 休診) */
+  .sched-legend { margin: 0 0 8px; font-size: var(--fs-small); color: var(--muted); text-align: right; }
+  .sched-legend .on { color: var(--ink); }
+  .sched-legend .off { color: var(--off); }
+  table.sched { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+  table.sched th, table.sched td { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  table.sched thead th { font-weight: 700; border-top: 1px solid var(--ink); border-bottom-color: var(--ink); }
+  table.sched th.time { width: 8.5em; text-align: left; padding-left: 6px; font-weight: 500; }
+  table.sched td.on { color: var(--ink); }
+  table.sched td.off { color: var(--off); }
+  .sched-foot { margin: 14px 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .note { color: var(--muted); font-size: var(--fs-small); margin: 12px 0 0; }
   .two { display: grid; gap: 18px; }
   .stack { display: grid; gap: 18px; }
@@ -219,6 +229,9 @@
     nav.global a:last-child { border-bottom: 0; }
     .btn { font-size: var(--fs-body); padding: 12px 20px; }
     .signboard { padding: 26px 20px 24px; }
+    #hours .panel { padding: 18px 12px; }
+    table.sched th.time { width: 4.6em; padding-left: 2px; font-size: var(--fs-small); line-height: 1.5; }
+    table.sched th, table.sched td { padding: 10px 0; }
   }
 </style>
 </head>
@@ -352,12 +365,15 @@
       <h2>営業時間・休診日</h2>
       <div class="stack">
         <div class="panel">
-          <table class="hours">
-            <tr><th>営業日</th><td>月・水〜日(日曜も営業)</td></tr>
-            <tr><th>休診日</th><td>毎週火曜日</td></tr>
-            <tr><th>受付時間</th><td><span class="nw">9:00〜12:00</span> / <span class="nw">13:00〜18:00</span></td></tr>
-            <tr><th>ご予約</th><td>要予約(お電話にて)</td></tr>
+          <p class="sched-legend"><span class="on">●</span> 営業　<span class="off">／</span> 休診</p>
+          <table class="sched">
+            <thead><tr><th scope="col" class="time"><span class="sr">受付時間</span></th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead>
+            <tbody>
+            <tr><th scope="row" class="time"><span class="nw">9:00</span>〜<wbr><span class="nw">12:00</span></th><td class="on" aria-label="営業">●</td><td class="off" aria-label="休診">／</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td></tr>
+            <tr><th scope="row" class="time"><span class="nw">13:00</span>〜<wbr><span class="nw">18:00</span></th><td class="on" aria-label="営業">●</td><td class="off" aria-label="休診">／</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td></tr>
+            </tbody>
           </table>
+          <p class="sched-foot"><span class="nw">休診日: 毎週火曜日</span>　<span class="nw">要予約(お電話で)</span></p>
           <p class="note">所用や年末年始等により、火曜日以外も休診となる場合がございます。休診日はカレンダーにてご確認ください。</p>
         </div>
         <div>
