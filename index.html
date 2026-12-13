@@ -163,7 +163,7 @@
   table.price td small { font-size: var(--fs-small); margin-left: 2px; }
 
   /* よくあるご質問 */
-  .faq { display: grid; gap: 10px; align-items: start; }
+  .faq { display: grid; gap: 10px; max-width: 800px; }
   .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 0 18px; }
   .faq summary { cursor: pointer; list-style: none; padding: 14px 28px 14px 0; font-weight: 700; position: relative; }
   .faq summary::-webkit-details-marker { display: none; }
@@ -222,7 +222,6 @@
     .menus { grid-template-columns: 3fr 2fr; align-items: start; }
     .two { grid-template-columns: 1fr 1fr; }
     .cal-wrap { grid-template-columns: 1fr 1fr; gap: 22px; }
-    .faq { grid-template-columns: 1fr 1fr; gap: 14px; }
     .cal { padding: 20px 22px 16px; }
     .cal h4 { font-size: var(--fs-h3); margin-bottom: 12px; }
     .cal th { padding: 6px 0; }
@@ -360,7 +359,7 @@
       <p class="sec-en">FAQ</p>
       <h2>よくあるご質問</h2>
       <div class="faq">
-        <details open>
+        <details>
           <summary>日曜も営業していますか?</summary>
           <p>日曜も営業しています。休診日は毎週火曜日です。</p>
         </details>
@@ -370,7 +369,7 @@
         </details>
         <details>
           <summary>予約は必要ですか?</summary>
-          <p>要予約です。お電話(<a class="nw" href="tel:0827322500">0827-32-2500</a>)にて承ります。</p>
+          <p>要予約(お電話にて)です。電話番号は<a class="nw" href="tel:0827322500">0827-32-2500</a>です。</p>
         </details>
         <details>
           <summary>駐車場はありますか?</summary>
@@ -378,11 +377,11 @@
         </details>
         <details>
           <summary>足ツボの施術はありますか?</summary>
-          <p>あります。詳細はお電話にてお問い合わせください。</p>
+          <p>足ツボの施術もあります。詳細はお電話にてお問い合わせください。</p>
         </details>
         <details>
           <summary>休診日はいつですか?</summary>
-          <p>毎週火曜日です。所用や年末年始等により、臨時休診の場合があります。休診日は下記のカレンダーにてご確認ください。</p>
+          <p>休診日は毎週火曜日です。所用や年末年始等により、臨時休診の場合があります。休診日は下記のカレンダーにてご確認ください。</p>
         </details>
       </div>
     </div>
