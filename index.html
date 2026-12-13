@@ -30,14 +30,14 @@
   /*
     色の表(この6色+ボタンのホバーだけを使う)
       背景 #f3eee4 / カード・紙 #fbf8f1 / 文字 #2a2420 / 補助の文字 #4a4036 / 線 #d8cdbb
-      朱 #a63a2a は差し色だけ(見出しの縦棒・看板のTEL・カレンダーの休診日)
+      朱 #a63a2a は差し色だけ(カレンダーの休診日)
       電話ボタン:背景 朱 #8f3123・文字 白・ホバー #752719
-      看板:地 砂色 #e8dcc6・枠 1.5px #2a2420・角丸4px・文字 #2a2420・TEL 朱・内側に細い二重線 #bfae92
+      トップ:障子の写真に墨色 #2a2420 を55%重ねる。文字はクリーム色 #f3eee4
     文字の決まり
       大きさ:h1 clamp(26px, 6vw, 40px) / h2 24px / h3 18px / 本文 16px / 補足 14px
       太さ:本文 500 / 見出し・ボタン・強調 700
       行間:本文 1.9 / 見出し 1.5
-      文字の間隔:見出し 0.04em / 本文・タグ・ボタン 0.02em / 看板の名前だけ 0.2em
+      文字の間隔:見出し 0.04em / 本文・タグ・ボタン 0.02em / トップの「谷口整体」だけ 0.2em
   */
   :root {
     --bg: #f3eee4;
@@ -62,7 +62,9 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    /* 紙のような、ごく薄いざらつき(SVGのノイズ。画像ファイルは使わない) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color: var(--ink);
     font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
     font-weight: 500;
@@ -99,33 +101,34 @@
   .btn, .tel-head, .callbar { background: var(--btn); color: #fff; text-decoration: none; font-weight: 700; }
   .btn:hover, .tel-head:hover, .callbar:hover { background: var(--btn-hover); }
 
-  /* トップ */
-  .hero { padding: 40px 0 44px; border-bottom: 1px solid var(--line); }
-  .hero-grid { display: grid; gap: 32px; align-items: center; }
-  .eyebrow { color: var(--muted); font-size: var(--fs-small); margin: 0 0 12px; }
-  .hero-copy h1 { font-size: var(--fs-h1); margin: 0 0 16px; }
-  .hero-copy h1 .nowrap { display: inline-block; }
-  .hero-copy p.lead { margin: 0 0 18px; color: var(--muted); }
-  .badges { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .badges li { border: 1px solid var(--line); background: var(--paper); border-radius: 4px; padding: 2px 12px; font-size: var(--fs-small); }
+  /* トップ(障子の写真+墨色55%) */
+  .hero {
+    position: relative; text-align: center; color: var(--bg);
+    background: linear-gradient(rgba(42,36,32,.55), rgba(42,36,32,.55)), url("images/shoji.jpg") center / cover no-repeat var(--ink);
+    padding: 72px 0 80px; min-height: 70vh; min-height: 70svh;
+    display: flex; align-items: center;
+  }
+  .hero .wrap { width: 100%; }
+  .hero h1 { font-size: var(--fs-h1); letter-spacing: .2em; margin: 0 0 22px; padding-left: .2em; }
+  .hero .catch { display: inline-block; background: var(--ink); color: var(--bg); font-size: var(--fs-h2); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); padding: 8px 22px; border-radius: 4px; margin: 0 0 22px; }
+  .hero .lead { margin: 0 auto 30px; max-width: 34em; }
   .btn { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; padding: 12px 26px; border-radius: 4px; font-size: var(--fs-h3); }
-  .btn-note { font-size: var(--fs-small); color: var(--muted); margin: 10px 0 0; }
 
-  /* 看板(実際の看板の文言のとおり) */
-  .hero-art { display: flex; justify-content: center; }
-  .signboard { position: relative; background: #e8dcc6; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 30px 26px 28px; width: 100%; max-width: 380px; text-align: center; }
-  .signboard::before { content: ""; position: absolute; inset: 8px; border: 3px double #bfae92; border-radius: 2px; pointer-events: none; }
-  .signboard .sb-name { font-size: var(--fs-h1); white-space: nowrap; font-weight: 700; line-height: 1.5; letter-spacing: .2em; margin: 0 0 14px; padding: 0 0 12px .2em; border-bottom: 1px solid #bfae92; }
-  .signboard p { margin: 0; font-size: var(--fs-body); }
-  .signboard .sb-tel { margin-top: 12px; font-size: var(--fs-h3); white-space: nowrap; font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--accent); }
-  .sb-caption { text-align: center; font-size: var(--fs-small); color: var(--muted); margin: 10px 0 0; }
-
-  section { padding: 56px 0 8px; }
-  h2 { font-size: var(--fs-h2); margin: 0 0 22px; padding-left: 14px; border-left: 4px solid var(--accent); }
+  section { padding: 56px 0 56px; }
+  /* 見出し:小さな英字+日本語 */
+  .sec-en { margin: 0 0 2px; font-size: var(--fs-small); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--muted); }
+  h2 { font-size: var(--fs-h2); margin: 0 0 24px; }
   h3 { font-size: var(--fs-h3); }
   .lead-p { max-width: 640px; margin: 0 0 24px; }
 
-  .about { background: var(--paper); border-bottom: 1px solid var(--line); padding: 48px 0 50px; }
+  /* セクションの間の点々の帯 */
+  .dots { height: 6px; max-width: 1160px; margin: 0 auto; background: radial-gradient(circle, var(--line) 1.6px, transparent 2px) 0 50% / 12px 6px repeat-x; }
+  @media (max-width: 1199px) { .dots { margin: 0 20px; } }
+
+  /* 谷口整体について(左に文章、右にアーチ型の写真) */
+  .about-grid { display: grid; gap: 32px; align-items: center; }
+  .arch { margin: 0 auto; width: 100%; max-width: 360px; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; overflow: hidden; background: var(--line); }
+  .arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
   .points { display: grid; border-top: 1px solid var(--line); }
   .point { display: flex; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line); }
   .point svg { flex: none; width: 30px; height: 30px; }
@@ -190,18 +193,16 @@
   dl.info dt { color: var(--muted); }
   dl.info dd { margin: 0; }
 
-  footer { margin-top: 64px; padding: 28px 0 100px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: var(--fs-small); }
+  footer { padding: 36px 0 100px; text-align: center; color: var(--muted); font-size: var(--fs-small); }
   footer .name { color: var(--ink); font-weight: 700; font-size: var(--fs-h3); line-height: 1.5; letter-spacing: var(--ls-head); }
 
   .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; text-align: center; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); font-size: var(--fs-body); line-height: 1.5; }
   .callbar small { display: block; font-weight: 500; font-size: var(--fs-small); }
 
   @media (min-width: 760px) {
-    .hero { padding: 64px 0 64px; }
-    .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 48px; }
-    .signboard .sb-tel { font-size: var(--fs-h2); }
-    .points { grid-template-columns: repeat(3, 1fr); border-top: 0; border-left: 1px solid var(--line); }
-    .point { border-bottom: 0; border-right: 1px solid var(--line); padding: 6px 22px; }
+    .hero { padding: 96px 0 104px; }
+    .about-grid { grid-template-columns: 1.3fr 1fr; gap: 56px; }
+    .arch { max-width: 380px; margin-right: 0; }
     .menus { grid-template-columns: 3fr 2fr; align-items: start; }
     .two { grid-template-columns: 1fr 1fr; }
     .cal-wrap { grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -228,7 +229,7 @@
     nav.global a { padding: 13px 4px; color: var(--ink); border-bottom: 1px solid var(--line); }
     nav.global a:last-child { border-bottom: 0; }
     .btn { font-size: var(--fs-body); padding: 12px 20px; }
-    .signboard { padding: 26px 20px 24px; }
+    .hero .catch { padding: 6px 16px; }
     #hours .panel { padding: 18px 12px; }
     table.sched th.time { width: 4.6em; padding-left: 2px; font-size: var(--fs-small); line-height: 1.5; }
     table.sched th, table.sched td { padding: 10px 0; }
@@ -255,36 +256,18 @@
 
 <main id="top">
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">岩国市南岩国町 ／ 整体院</p>
-        <h1>からだを整える。</h1>
-        <p class="lead">日曜も営業。店前に駐車場がございます。お車でもお越しいただけます。</p>
-        <ul class="badges">
-          <li>毎週火曜休診</li>
-          <li>日曜営業</li>
-          <li>店前駐車場あり</li>
-        </ul>
-        <a class="btn" href="tel:0827322500">電話で予約 <span class="nw">0827-32-2500</span></a>
-        <p class="btn-note">要予約です。ご予約はお電話にて承ります。</p>
-      </div>
-      <div class="hero-art" aria-label="谷口整体の看板と同じ案内">
-        <div>
-          <div class="signboard">
-            <p class="sb-name">谷口整体</p>
-            <p>休診日:毎週火曜日</p>
-            <p>受付時間 <span class="nw">9:00〜12:00</span> / <span class="nw">13:00〜18:00</span></p>
-            <p>(要電話予約)</p>
-            <p class="sb-tel">TEL 0827-32-2500</p>
-          </div>
-          <p class="sb-caption">店頭の看板が目印です。</p>
-        </div>
-      </div>
+    <div class="wrap">
+      <h1>谷口整体</h1>
+      <p class="catch">からだを整える。</p>
+      <p class="lead">日曜も営業。店前に駐車場がございます。お車でもお越しいただけます。</p>
+      <a class="btn" href="tel:0827322500">電話で予約 <span class="nw">0827-32-2500</span></a>
     </div>
   </div>
 
-  <div class="about">
-    <div class="wrap">
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div>
+      <p class="sec-en">About</p>
       <h2>谷口整体について</h2>
       <p class="lead-p">岩国市南岩国町の整体院です。足ツボも承っております。お身体の状態やお悩みを伺い、一人ひとりに合わせて丁寧に施術いたします。ご相談のみでもお受けします。</p>
       <div class="points">
@@ -301,11 +284,18 @@
           <div><b>要予約(電話)</b><span class="nw">0827-32-2500</span></div>
         </div>
       </div>
+      </div>
+      <figure class="arch">
+        <img src="images/hands.jpg" alt="手元でツボを押している様子" width="1600" height="961" loading="lazy" decoding="async">
+      </figure>
     </div>
-  </div>
+  </section>
+
+  <div class="dots" aria-hidden="true"></div>
 
   <section id="menu">
     <div class="wrap">
+      <p class="sec-en">Menu</p>
       <h2>施術・料金</h2>
       <div class="menus">
         <div class="menu">
@@ -328,8 +318,11 @@
     </div>
   </section>
 
+  <div class="dots" aria-hidden="true"></div>
+
   <section id="faq">
     <div class="wrap">
+      <p class="sec-en">FAQ</p>
       <h2>よくあるご質問</h2>
       <div class="faq">
         <details open>
@@ -360,8 +353,11 @@
     </div>
   </section>
 
+  <div class="dots" aria-hidden="true"></div>
+
   <section id="hours">
     <div class="wrap">
+      <p class="sec-en">Hours</p>
       <h2>営業時間・休診日</h2>
       <div class="stack">
         <div class="panel">
@@ -388,8 +384,11 @@
     </div>
   </section>
 
+  <div class="dots" aria-hidden="true"></div>
+
   <section id="access">
     <div class="wrap">
+      <p class="sec-en">Access</p>
       <h2>アクセス</h2>
       <div class="two access-grid">
         <div class="panel">
@@ -409,6 +408,8 @@
     </div>
   </section>
 </main>
+
+<div class="dots" aria-hidden="true"></div>
 
 <footer>
   <div class="wrap">
