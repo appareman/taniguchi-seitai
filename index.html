@@ -233,6 +233,16 @@
     .callbar { display: none; }
     footer { padding-bottom: 36px; }
   }
+  /* PC(1024px以上):看板を横長に。左に名前、縦の線、右に案内 */
+  @media (min-width: 1024px) {
+    .signboard { max-width: 720px; padding: 40px 48px; display: flex; align-items: center; text-align: left; }
+    .signboard::before { inset: 10px; }
+    .signboard .sb-name { flex: none; font-size: 48px; margin: 0; padding: 0 36px 0 .2em; border-bottom: 0; border-right: 1px solid var(--line); align-self: stretch; display: flex; align-items: center; }
+    .sb-info { flex: 1; padding-left: 36px; }
+    .signboard .sb-tel { font-size: 26px; margin-top: 10px; }
+    .sb-caption { margin-bottom: 56px; }
+    .hero h1 { font-size: 64px; }
+  }
   @media (max-width: 759px) {
     .menu-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
     .menu-toggle span { display: block; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
@@ -274,10 +284,12 @@
     <div class="wrap">
       <div class="signboard" aria-label="谷口整体の看板と同じ案内">
         <p class="sb-name">谷口整体</p>
-        <p>休診日:毎週火曜日</p>
-        <p>受付時間 <span class="nw">9:00〜12:00</span> / <span class="nw">13:00〜18:00</span></p>
-        <p>(要電話予約)</p>
-        <p class="sb-tel">TEL 0827-32-2500</p>
+        <div class="sb-info">
+          <p>休診日:毎週火曜日</p>
+          <p>受付時間 <span class="nw">9:00〜12:00</span> / <span class="nw">13:00〜18:00</span></p>
+          <p>(要電話予約)</p>
+          <p class="sb-tel">TEL 0827-32-2500</p>
+        </div>
       </div>
       <p class="sb-caption">お店の前の看板が目印です</p>
       <h1>からだを整える。</h1>
