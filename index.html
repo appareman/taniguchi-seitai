@@ -60,7 +60,8 @@
     --accent-pale: #e1e9ef; /* 薄い藍:表の今日の列 */
     --accent-dark: #263d4e; /* ボタンのホバーだけ(藍色を少し濃く) */
     --ink: #2b2b2b;
-    --muted: #5f6870;
+    --muted: #4b5563;
+    --page: #f6f8fa;        /* ページの背景:ごく薄い青グレー */
     --line: #d3dbe2;
     --off: #a9b4bd;         /* 表の「／ 休診」 */
     --white: #ffffff;
@@ -76,7 +77,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--sans); font-weight: 400; font-size: var(--fs-body); line-height: 1.9; letter-spacing: var(--ls); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-weight: 400; font-size: var(--fs-body); line-height: 1.9; letter-spacing: var(--ls); -webkit-text-size-adjust: 100%; }
   button, table, input { font: inherit; letter-spacing: inherit; }
   a { color: inherit; }
   b, strong, th { font-weight: 700; }
@@ -96,6 +97,11 @@
   nav.global a { text-decoration: none; color: var(--muted); }
   nav.global a:hover { color: var(--accent); }
   .menu-toggle { display: none; }
+  /* フォーカスの枠:マウスでは出さず、キーボード操作のときだけ細い藍色の線 */
+  :focus:not(:focus-visible) { outline: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 白い箱:白地・細い線1本・角4px(中にさらに枠は作らない) */
+  .box { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); }
   section[id] { scroll-margin-top: 72px; }
 
   /* ボタン(藍色の塗り・白い文字) */
@@ -105,18 +111,18 @@
   .tel-head { display: none; padding: 6px 18px; font-size: var(--fs-small); }
 
   /* トップ:手の写真を全幅、明るいまま。左に小さな白いカード */
-  .hero { position: relative; padding: 16px 0 72px; background: url("images/hands.jpg") 60% 40% / cover no-repeat var(--white); }
-  .hero-card { position: relative; max-width: 400px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 20px 24px; text-align: center; }
-  .signboard { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 12px 10px; margin: 0 0 16px; }
+  /* トップ:スマホは写真(上に白いカード)の下に、営業時間のカードを続けて置く */
+  .hero-top { background: url("images/hands.jpg") 60% 40% / cover no-repeat var(--page); padding: 16px 16px 120px; }
+  .hero-card { position: relative; max-width: 400px; margin: 0 auto; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 20px 24px; text-align: center; }
+  .signboard { margin: 0 0 12px; }
   .signboard p { margin: 0; }
   .sb-name { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.5; }
   .sb-tel { font-size: var(--fs-small); color: var(--muted); }
-  .hero h1 { font-family: var(--serif); font-weight: 600; font-size: 32px; margin: 0 0 6px; }
+  .hero h1 { font-family: var(--serif); font-weight: 600; font-size: 32px; margin: 0 0 6px; white-space: nowrap; }
   .hero .lead { margin: 0 0 16px; color: var(--muted); }
 
-  /* 営業時間のカード(写真の下端に重ねる。白地・細い枠) */
-  .today-area { position: relative; margin-top: -56px; }
-  .today-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 14px 6px; scroll-margin-top: 80px; }
+  /* 営業時間のカード(白地・細い枠・角4px) */
+  .today-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 14px 6px; margin: 16px; scroll-margin-top: 80px; }
   .tc-top { margin: 0 0 6px; }
   .tc-now { margin: 0; display: flex; flex-wrap: wrap; column-gap: 12px; font-weight: 700; }
   .tc-rule { margin: 0; font-size: var(--fs-small); color: var(--muted); }
@@ -140,19 +146,21 @@
 
   /* 施術・料金(箱なし、線だけ) */
   .menus { display: grid; gap: 48px; }
+  .menu { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
   .menu h3 { font-size: var(--fs-body); font-weight: 700; }
   .menu .meta { margin: 0 0 12px; color: var(--muted); font-size: var(--fs-small); }
   .menu p { margin: 0; color: var(--muted); }
   table.price { width: 100%; border-collapse: collapse; margin: 0 0 14px; }
   table.price th, table.price td { padding: 12px 0; border-bottom: 1px solid var(--line); }
   table.price tr:first-child > * { border-top: 1px solid var(--accent); }
+  table.price tr:last-child > * { border-bottom: 0; }
   table.price th { text-align: left; font-weight: 400; }
   table.price td { text-align: right; font-weight: 700; white-space: nowrap; }
   table.price td small { font-size: var(--fs-small); font-weight: 400; margin-left: 2px; }
 
   /* よくあるご質問(箱なし、線だけ) */
-  .faq { border-top: 1px solid var(--line); }
-  .faq details { border-bottom: 1px solid var(--line); }
+  .faq { padding: 0 24px; }
+  .faq details + details { border-top: 1px solid var(--line); }
   .faq summary { cursor: pointer; list-style: none; padding: 18px 32px 18px 0; font-weight: 700; position: relative; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-weight: 400; color: var(--muted); }
@@ -161,7 +169,7 @@
 
   /* カレンダー */
   .cal-wrap { display: grid; gap: 16px; }
-  .cal { border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 10px; }
+  .cal { background: var(--page); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 10px; }
   .cal h4 { margin: 0 0 8px; font-size: var(--fs-body); text-align: center; }
   .cal table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: var(--fs-small); }
   .cal th { font-weight: 400; color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--line); }
@@ -170,13 +178,14 @@
   .cal td.closed { background: var(--accent); color: var(--white); }
   .legend { display: flex; gap: 16px; font-size: var(--fs-small); color: var(--muted); margin-top: 10px; }
   .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
-  iframe.gcal { display: block; width: 100%; height: 480px; border: 1px solid var(--line); border-radius: var(--r); }
+  iframe.gcal { display: block; width: 100%; height: 360px; border: 1px solid var(--line); background: var(--page); border-radius: var(--r); }
   .note { color: var(--muted); font-size: var(--fs-small); margin: 12px 0 0; }
 
   /* アクセス(箱なし、線だけ) */
   .two { display: grid; gap: 32px; }
-  dl.info { margin: 0; display: grid; grid-template-columns: 6em 1fr; border-top: 1px solid var(--line); }
+  dl.info { margin: 0; display: grid; grid-template-columns: 6em 1fr; padding: 4px 24px; }
   dl.info dt, dl.info dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  dl.info dt:last-of-type, dl.info dd:last-of-type { border-bottom: 0; }
   dl.info dt { color: var(--muted); font-size: var(--fs-small); line-height: 2.1; }
   iframe.map { width: 100%; height: 320px; border: 1px solid var(--line); border-radius: var(--r); }
 
@@ -194,12 +203,13 @@
     footer { padding-bottom: 32px; }
     section { padding: 96px 0; }
     h2, .sb-name { font-size: var(--fs-h2); }
-    .hero { min-height: 560px; padding: 56px 0 0; background-position: 50% 35%; }
-    .hero-card { max-width: 384px; padding: 24px 20px 28px; }
-    .hero h1 { white-space: nowrap; }
+    /* タブレット:写真の中に、左上に白いカード、その下・右寄せに営業時間のカード(余白40px) */
+    .hero { background: url("images/hands.jpg") 50% 35% / cover no-repeat var(--page); }
+    .hero-in { max-width: 1200px; margin: 0 auto; padding: 40px; display: flex; flex-direction: column; gap: 24px; }
+    .hero-top { background: none; padding: 0; }
+    .hero-card { max-width: 384px; margin: 0; padding: 24px 20px 28px; }
     .hero h1 { font-size: var(--fs-top); }
-    .today-area { margin-top: -72px; }
-    .today-card { max-width: 480px; margin-left: auto; padding: 20px 24px 8px; }
+    .today-card { max-width: 480px; margin: 0; align-self: flex-end; padding: 20px 24px 8px; }
     .tc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .tc-now { flex-direction: column; }
     .tc-rule { text-align: right; }
@@ -208,8 +218,11 @@
     .menus { grid-template-columns: 3fr 2fr; gap: 64px; align-items: start; }
     .two { grid-template-columns: 1fr 1fr; gap: 48px; }
     .cal-wrap { grid-template-columns: 1fr 1fr; gap: 24px; }
-    iframe.gcal { height: 640px; }
     iframe.map { height: 100%; min-height: 320px; }
+  }
+  /* PC(1024px以上):高さ560px。左上に白いカード、右下に営業時間のカード。どちらも写真の中に収め、余白は上下左右40px */
+  @media (min-width: 1024px) {
+    .hero-in { height: 560px; flex-direction: row; justify-content: space-between; align-items: flex-start; }
   }
   @media (max-width: 759px) {
     .menu-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; }
@@ -222,7 +235,6 @@
     nav.global a { padding: 12px 0; color: var(--ink); border-bottom: 1px solid var(--line); }
     nav.global a:last-child { border-bottom: 0; }
     .wrap { padding: 0 16px; }
-    .hero-card { margin: 0 auto; }
   }
 </style>
 </head>
@@ -246,7 +258,8 @@
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
+    <div class="hero-in">
+      <div class="hero-top">
       <div class="hero-card">
         <div class="signboard" aria-label="谷口整体の看板">
           <p class="sb-name">谷口整体</p>
@@ -256,11 +269,7 @@
         <p class="lead"><span class="nw">日曜も営業</span> / <span class="nw">店前に駐車場あり</span></p>
         <a class="btn" href="tel:0827322500">電話で予約する</a>
       </div>
-    </div>
-  </div>
-
-  <div class="today-area">
-    <div class="wrap">
+      </div>
       <div class="today-card" id="today" aria-label="営業時間">
         <div class="tc-top">
           <p class="tc-now" id="tc-now" hidden><span id="tc-date"></span><span id="tc-status"></span></p>
@@ -315,7 +324,7 @@
     <div class="wrap">
       <p class="sec-en">FAQ</p>
       <h2>よくあるご質問</h2>
-      <div class="faq">
+      <div class="faq box">
         <details>
           <summary>日曜も営業していますか?</summary>
           <p>日曜も営業しています。休診日は毎週火曜日です。</p>
@@ -363,7 +372,7 @@
       <h2>アクセス</h2>
       <div class="two">
         <div>
-          <dl class="info">
+          <dl class="info box">
             <dt>名称</dt><dd>谷口整体</dd>
             <dt>住所</dt><dd>〒740-0034<br>山口県岩国市南岩国町4丁目90-5</dd>
             <dt>電話</dt><dd><a class="nw" href="tel:0827322500">0827-32-2500</a></dd>
@@ -407,7 +416,7 @@
     var wrap = document.getElementById('cal-wrap');
 
     if (GOOGLE_CALENDAR_ID) {
-      var src = 'https://calendar.google.com/calendar/embed?height=640&wkst=1&ctz=Asia%2FTokyo&hl=ja&bgcolor=%23ffffff'
+      var src = 'https://calendar.google.com/calendar/embed?height=360&wkst=1&ctz=Asia%2FTokyo&hl=ja&bgcolor=%23f6f8fa'
         + '&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=MONTH&color=%232f4a5e'
         + '&src=' + encodeURIComponent(GOOGLE_CALENDAR_ID);
       wrap.style.display = 'block';
@@ -473,18 +482,38 @@
     for (var i = 0; i < cells.length; i++) cells[i].classList.add('is-today');
   })();
   // ─── スマホのメニュー(三本線のボタン) ───
+  // マウスを重ねると開き、離すと少し待ってから閉じる。クリック・タップでも開閉。Tabでボタンに来たときも開く
   (function () {
     var btn = document.querySelector('.menu-toggle');
     var nav = document.getElementById('global-nav');
     if (!btn || !nav) return;
+    var timer = null;
     function setOpen(open) {
+      clearTimeout(timer);
       nav.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     }
-    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    function isOpen() { return btn.getAttribute('aria-expanded') === 'true'; }
+    function closeLater() { clearTimeout(timer); timer = setTimeout(function () { setOpen(false); }, 400); }
+    // マウス(タッチは除く)
+    [btn, nav].forEach(function (el) {
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setOpen(true); });
+      el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') closeLater(); });
+    });
+    // クリック・タップ
+    btn.addEventListener('click', function () { setOpen(!isOpen()); });
+    // キーボード:Tabでボタンに来たら開く。メニューの外へ出たら閉じる
+    btn.addEventListener('focus', function () { if (btn.matches(':focus-visible')) setOpen(true); });
+    [btn, nav].forEach(function (el) {
+      el.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || (!nav.contains(e.relatedTarget) && e.relatedTarget !== btn)) {
+          if (!btn.matches(':hover') && !nav.matches(':hover')) setOpen(false);
+        }
+      });
+    });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
   })();
 </script>
 </body>
