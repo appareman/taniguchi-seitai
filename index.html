@@ -65,6 +65,7 @@
     --line: #eadcc6;
     --off: #c9b9a3;    /* 営業時間の表の「／ 休診」 */
     --white: #ffffff;
+    --green: #4f6f5b;  /* 緑:看板の枠・小さな見出し・料金表の線・FAQの「問」 */
     --fs-h1: clamp(26px, 6vw, 40px);
     --fs-h2: 24px;
     --fs-h3: 18px;
@@ -118,7 +119,7 @@
   .btn { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; padding: 12px 32px; border-radius: 999px; font-size: var(--fs-h3); }
 
   /* トップ:手の写真を全幅・明るいまま。文字は白い角丸のカードの上 */
-  .hero { position: relative; padding: 20px 0 96px; background: url("images/hands.jpg") 50% 40% / cover no-repeat var(--light); }
+  .hero { position: relative; padding: 20px 0 136px; background: url("images/hands.jpg") 55% 35% / cover no-repeat var(--light); }
   /* 下端:アクセント色のゆるい曲線で、次のセクション(白)へ */
   .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 48px; pointer-events: none;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q720 -16 1440 24 V48 H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 24 Q720 -16 1440 24' fill='none' stroke='%23d9902f' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
@@ -130,8 +131,7 @@
   .hero .lead .sep { margin: 0 1em; color: var(--off); }
 
   /* 看板(実際の看板の文言のとおり) */
-  .signboard { position: relative; margin: 0 auto; width: 100%; max-width: 380px; background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 8px; padding: 28px 24px 26px; text-align: center; }
-  .signboard::before { content: ""; position: absolute; inset: 8px; border: 3px double var(--line); border-radius: 5px; pointer-events: none; }
+  .signboard { position: relative; margin: 0 auto; width: 100%; max-width: 380px; background: var(--white); color: var(--ink); border: 1px solid var(--green); border-radius: 12px; padding: 28px 24px 26px; text-align: center; }
   .signboard p { margin: 0; }
   .signboard .sb-name { font-size: var(--fs-h1); font-weight: 700; line-height: 1.5; letter-spacing: .2em; white-space: nowrap; margin: 0 0 14px; padding: 0 0 12px .2em; border-bottom: 1px solid var(--line); }
   .signboard .sb-tel { margin-top: 12px; font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); white-space: nowrap; }
@@ -167,8 +167,8 @@
   section { padding: 72px 0; }
   .bg-light { background: var(--light); }
   /* 見出し:小さな英字(アクセント色の丸い飾り)+日本語 */
-  .sec-en { margin: 0 0 2px; font-size: var(--fs-small); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--muted); display: flex; align-items: center; gap: 10px; }
-  .sec-en::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .sec-en { margin: 0 0 2px; font-size: var(--fs-small); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--green); display: flex; align-items: center; gap: 10px; }
+  .sec-en::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
   h2 { font-size: var(--fs-h2); margin: 0 0 32px; }
   h3 { font-size: var(--fs-h3); }
   .lead-p { max-width: 720px; margin: 0 0 32px; }
@@ -190,8 +190,8 @@
   .menu .meta { color: var(--muted); font-weight: 700; margin: 0 0 12px; }
   .menu p { margin: 0; color: var(--muted); }
   table.price { width: 100%; border-collapse: collapse; margin: 4px 0 14px; }
-  table.price th, table.price td { padding: 10px 2px; border-bottom: 1px solid var(--line); }
-  table.price tr:first-child th, table.price tr:first-child td { border-top: 2px solid var(--accent); }
+  table.price th, table.price td { padding: 10px 2px; border-bottom: 1px solid rgba(79,111,91,.3); }
+  table.price tr:first-child th, table.price tr:first-child td { border-top: 2px solid var(--green); }
   table.price th { text-align: left; font-weight: 500; }
   table.price td { text-align: right; font-weight: 700; font-size: var(--fs-h3); white-space: nowrap; }
   table.price td small { font-size: var(--fs-small); margin-left: 2px; }
@@ -201,7 +201,7 @@
   .faq details { background: var(--light); border-radius: var(--r); padding: 0 20px; }
   .faq summary { cursor: pointer; list-style: none; padding: 18px 28px 18px 0; font-weight: 700; position: relative; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::before { content: "問"; color: var(--accent); margin-right: 10px; }
+  .faq summary::before { content: "問"; color: var(--green); margin-right: 10px; }
   .faq summary::after { content: "+"; position: absolute; right: 2px; top: 16px; font-size: var(--fs-h3); font-weight: 500; color: var(--muted); }
   .faq details[open] summary::after { content: "−"; }
   .faq details p { margin: 0 0 18px; padding: 12px 0 0 26px; border-top: 1px solid var(--line); color: var(--muted); }
@@ -239,7 +239,7 @@
   .callbar small { display: block; font-weight: 500; font-size: var(--fs-small); }
 
   @media (min-width: 760px) {
-    .hero { padding: 56px 0 200px; }
+    .hero { padding: 56px 0 200px; min-height: min(62vw, 860px); background-position: 50% 30%; }
     .hero::after { height: 72px; }
     .hero-card { padding: 36px 40px 40px; }
     .hero-card .sign-pc { display: block; }
