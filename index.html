@@ -45,11 +45,11 @@
 </script>
 <style>
   /*
-    色の表(この色だけを使う)
-      背景 #ffffff / カード #f7f7f7 / 文字 #2b2b2b / 補助の文字 #5c5c5c / 線 #e3e3e3 / 表の「／ 休診」 #b8b8b8
-      アクセントはくすんだ緑 #4f6f5b の1色だけ(電話ボタン・表の強調・見出しの小さな飾り)。ボタンのホバー #3f5a49
-      トップ:手の写真を明るいまま使い、文字は白いカードの上に置く
-      看板:地 白・枠 1.5px #2b2b2b・角丸4px・内側に1pxの二重線 #e3e3e3・TEL 文字色
+    色(アクセント1色でまとめる)
+      アクセント:やわらかい黄土オレンジ #d9902f(電話ボタン・見出しの飾り・表の強調・フッター・ロゴ)
+      薄い色:#fbf1e0(セクションの背景を白と交互に。今日の列の強調)
+      文字:#3a2f26 / 補助の文字:#6b5d50 / 線:#eadcc6 / 表の「／ 休診」:#c9b9a3
+      アクセントの上の文字は #3a2f26(白より読みやすいため)
     文字の決まり
       大きさ:h1 clamp(26px, 6vw, 40px) / h2 24px / h3 18px / 本文 16px / 補足 14px
       太さ:本文 500 / 見出し・ボタン・強調 700
@@ -58,15 +58,13 @@
       例外:トップの見出し「身体を整える。」だけ 1024px以上 64px / 760px以上 56px / スマホ 36px
   */
   :root {
-    --bg: #ffffff;
-    --paper: #f7f7f7;
-    --ink: #2b2b2b;
-    --muted: #5c5c5c;
-    --line: #e3e3e3;
-    --off: #b8b8b8;    /* 営業時間の表の「／ 休診」 */
-    --accent: #4f6f5b; /* くすんだ緑(アクセントはこの1色だけ) */
-    --btn: #4f6f5b;
-    --btn-hover: #3f5a49;
+    --accent: #d9902f;
+    --light: #fbf1e0;
+    --ink: #3a2f26;
+    --muted: #6b5d50;
+    --line: #eadcc6;
+    --off: #c9b9a3;    /* 営業時間の表の「／ 休診」 */
+    --white: #ffffff;
     --fs-h1: clamp(26px, 6vw, 40px);
     --fs-h2: 24px;
     --fs-h3: 18px;
@@ -74,13 +72,14 @@
     --fs-small: 14px;
     --ls-head: .04em;
     --ls-body: .02em;
-    --r: 5px;
+    --r: 14px;
+    --shadow: 0 6px 24px rgba(58,47,38,.08);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--white);
     color: var(--ink);
     font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
     font-weight: 500;
@@ -97,14 +96,14 @@
   h1, h2, h3, h4 { font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); }
 
   /* 制作見本の帯(公開するときは、この1ブロックを削除) */
-  #draft-banner { background: var(--ink); color: var(--paper); text-align: center; font-size: var(--fs-small); padding: 6px 12px; }
+  #draft-banner { background: var(--ink); color: var(--white); text-align: center; font-size: var(--fs-small); padding: 6px 12px; }
 
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
   header.site { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .header-in { display: flex; align-items: center; justify-content: space-between; height: 62px; }
   .logo { display: flex; align-items: center; gap: 10px; font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); text-decoration: none; color: var(--ink); }
-  .logo .seal { display: inline-grid; place-items: center; width: 28px; height: 28px; background: var(--ink); color: var(--paper); border-radius: 4px; font-size: var(--fs-small); letter-spacing: 0; }
+  .logo .seal { display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--accent); color: var(--white); border-radius: 50%; font-size: var(--fs-small); letter-spacing: 0; }
   nav.global { display: flex; gap: 26px; font-size: var(--fs-small); }
   nav.global a { text-decoration: none; color: var(--muted); padding: 6px 0; }
   nav.global a:hover { color: var(--ink); }
@@ -113,40 +112,69 @@
   .menu-toggle { display: none; }
   section[id] { scroll-margin-top: 70px; }
 
-  /* ボタン(くすんだ緑) */
-  .btn, .tel-head, .callbar { background: var(--btn); color: #fff; text-decoration: none; font-weight: 700; }
-  .btn:hover, .tel-head:hover, .callbar:hover { background: var(--btn-hover); }
+  /* 電話ボタン(アクセント色) */
+  .btn, .tel-head, .callbar { background: var(--accent); color: var(--ink); text-decoration: none; font-weight: 700; }
+  .btn:hover, .tel-head:hover, .callbar:hover { filter: brightness(.94); }
+  .btn { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; padding: 12px 32px; border-radius: 999px; font-size: var(--fs-h3); }
 
-  /* トップ:手の写真(明るいまま)の下のほうに、白いカードを重ねる */
-  .hero { position: relative; text-align: center; padding: 200px 0 0; }
-  .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 270px; background: url("images/hands.jpg") 50% 45% / cover no-repeat var(--paper); }
+  /* トップ:手の写真を全幅・明るいまま。文字は白い角丸のカードの上 */
+  .hero { position: relative; padding: 20px 0 96px; background: url("images/hands.jpg") 50% 40% / cover no-repeat var(--light); }
+  /* 下端:アクセント色のゆるい曲線で、次のセクション(白)へ */
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 48px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q720 -16 1440 24 V48 H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 24 Q720 -16 1440 24' fill='none' stroke='%23d9902f' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
   .hero .wrap { position: relative; }
-  .hero-card { max-width: 880px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 28px 18px 32px; }
-  .hero h1 { font-size: 36px; color: var(--ink); margin: 0 0 14px; }
-  .hero .lead { margin: 0 auto 28px; max-width: 40em; font-size: var(--fs-h3); color: var(--muted); }
+  .hero-card { max-width: 560px; background: var(--white); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px 18px 26px; text-align: center; }
+  .hero h1 { font-size: 36px; color: var(--ink); margin: 0 0 8px; }
+  .hero .lead { margin: 0 auto 18px; font-size: var(--fs-h3); color: var(--muted); }
   .hero .lead .ib { display: inline-block; }
   .hero .lead .sep { margin: 0 1em; color: var(--off); }
 
   /* 看板(実際の看板の文言のとおり) */
-  .signboard { position: relative; margin: 0 auto; width: 100%; max-width: 380px; background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 30px 26px 28px; }
-  .signboard::before { content: ""; position: absolute; inset: 8px; border: 3px double var(--line); border-radius: 2px; pointer-events: none; }
+  .signboard { position: relative; margin: 0 auto; width: 100%; max-width: 380px; background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 8px; padding: 28px 24px 26px; text-align: center; }
+  .signboard::before { content: ""; position: absolute; inset: 8px; border: 3px double var(--line); border-radius: 5px; pointer-events: none; }
   .signboard p { margin: 0; }
   .signboard .sb-name { font-size: var(--fs-h1); font-weight: 700; line-height: 1.5; letter-spacing: .2em; white-space: nowrap; margin: 0 0 14px; padding: 0 0 12px .2em; border-bottom: 1px solid var(--line); }
   .signboard .sb-tel { margin-top: 12px; font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); white-space: nowrap; }
-  .sb-caption { margin: 12px 0 36px; font-size: var(--fs-small); color: var(--muted); }
-  .btn { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; padding: 12px 26px; border-radius: 4px; font-size: var(--fs-h3); }
+  .sb-caption { margin: 10px 0 24px; font-size: var(--fs-small); color: var(--muted); text-align: center; }
+  .hero-card .sign-pc { display: none; }
+  .sign-sp { padding: 40px 0 0; }
 
-  section { padding: 72px 0 72px; }
-  /* 見出し:小さな英字+日本語 */
-  .sec-en::before { content: ""; display: inline-block; width: 16px; height: 2px; background: var(--accent); vertical-align: middle; margin: 0 10px 3px 0; }
-  .sec-en { margin: 0 0 2px; font-size: var(--fs-small); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--muted); }
+  /* 営業時間のカード(いちばん大事。トップの下端に重ねる) */
+  .today-area { position: relative; z-index: 2; margin-top: -64px; }
+  .today-card { background: var(--white); color: var(--ink); border-radius: var(--r); box-shadow: var(--shadow); border: 1px solid var(--line); padding: 18px 16px 12px; scroll-margin-top: 80px; }
+  .tc-top { display: grid; gap: 2px; margin: 0 0 8px; }
+  .tc-now { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
+  .tc-date { font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); white-space: nowrap; }
+  .tc-status { font-weight: 700; }
+  .tc-rule { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+  .tc-rule .nw + .nw { margin-left: 1em; }
+  .today-card .sched-legend { margin-bottom: 2px; }
+
+  /* 曜日ごとの営業時間の表(● 営業 / ／ 休診) */
+  .sched-legend { margin: 0 0 8px; font-size: var(--fs-small); color: var(--muted); text-align: right; }
+  .sched-legend .on { color: var(--ink); }
+  .sched-legend .off { color: var(--off); }
+  table.sched { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+  table.sched th, table.sched td { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  table.sched thead th { font-weight: 700; border-bottom: 2px solid var(--accent); }
+  table.sched th.time { width: 8.5em; text-align: left; padding-left: 6px; font-weight: 500; }
+  table.sched td.on { color: var(--ink); }
+  table.sched td.off { color: var(--off); }
+  table.sched tbody tr:last-child > * { border-bottom: 0; }
+  table.sched .is-today { background: var(--light); }
+
+  /* セクション:白と薄い色を交互に */
+  section { padding: 72px 0; }
+  .bg-light { background: var(--light); }
+  /* 見出し:小さな英字(アクセント色の丸い飾り)+日本語 */
+  .sec-en { margin: 0 0 2px; font-size: var(--fs-small); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .sec-en::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
   h2 { font-size: var(--fs-h2); margin: 0 0 32px; }
   h3 { font-size: var(--fs-h3); }
   .lead-p { max-width: 720px; margin: 0 0 32px; }
 
-  /* セクションの間の点々の帯 */
-  .dots { height: 6px; max-width: 1160px; margin: 0 auto; background: radial-gradient(circle, var(--line) 1.6px, transparent 2px) 0 50% / 12px 6px repeat-x; }
-  @media (max-width: 1199px) { .dots { margin: 0 20px; } }
+  /* 写真は丸く切り抜いて、薄い色で縁取る(院の写真を入れるとき用) */
+  .photo-round { display: block; width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 10px solid var(--light); }
 
   /* 谷口整体について(文章だけ) */
   .points { display: grid; border-top: 1px solid var(--line); }
@@ -157,52 +185,29 @@
 
   /* メニュー */
   .menus { display: grid; gap: 24px; }
-  .menu { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 28px 24px; }
+  .menu { background: var(--white); border-radius: var(--r); padding: 28px 28px 24px; }
   .menu h3 { margin: 0 0 4px; }
   .menu .meta { color: var(--muted); font-weight: 700; margin: 0 0 12px; }
   .menu p { margin: 0; color: var(--muted); }
   table.price { width: 100%; border-collapse: collapse; margin: 4px 0 14px; }
   table.price th, table.price td { padding: 10px 2px; border-bottom: 1px solid var(--line); }
-  table.price tr:first-child th, table.price tr:first-child td { border-top: 1px solid var(--ink); }
+  table.price tr:first-child th, table.price tr:first-child td { border-top: 2px solid var(--accent); }
   table.price th { text-align: left; font-weight: 500; }
   table.price td { text-align: right; font-weight: 700; font-size: var(--fs-h3); white-space: nowrap; }
   table.price td small { font-size: var(--fs-small); margin-left: 2px; }
 
   /* よくあるご質問 */
   .faq { display: grid; gap: 12px; }
-  .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 0 18px; }
+  .faq details { background: var(--light); border-radius: var(--r); padding: 0 20px; }
   .faq summary { cursor: pointer; list-style: none; padding: 18px 28px 18px 0; font-weight: 700; position: relative; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::before { content: "問"; color: var(--muted); margin-right: 10px; }
+  .faq summary::before { content: "問"; color: var(--accent); margin-right: 10px; }
   .faq summary::after { content: "+"; position: absolute; right: 2px; top: 16px; font-size: var(--fs-h3); font-weight: 500; color: var(--muted); }
   .faq details[open] summary::after { content: "−"; }
-  .faq details p { margin: 0 0 16px; padding: 12px 0 0 26px; border-top: 1px solid var(--line); color: var(--muted); }
+  .faq details p { margin: 0 0 18px; padding: 12px 0 0 26px; border-top: 1px solid var(--line); color: var(--muted); }
 
-  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; }
-  /* 曜日ごとの営業時間の表(● 営業 / ／ 休診) */
-  .sched-legend { margin: 0 0 8px; font-size: var(--fs-small); color: var(--muted); text-align: right; }
-  .sched-legend .on { color: var(--ink); }
-  .sched-legend .off { color: var(--off); }
-  table.sched { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
-  table.sched th, table.sched td { padding: 12px 2px; border-bottom: 1px solid var(--line); }
-  table.sched thead th { font-weight: 700; border-top: 1px solid var(--ink); border-bottom-color: var(--ink); }
-  table.sched th.time { width: 8.5em; text-align: left; padding-left: 6px; font-weight: 500; }
-  table.sched td.on { color: var(--ink); }
-  table.sched td.off { color: var(--off); }
-  .sched-foot { margin: 14px 0 0; }
-
-  /* 営業時間のカード(ヒーローの写真の下のほうに重ねる) */
-  .today-area { position: relative; margin-top: 24px; }
-  .today-card { max-width: 880px; margin: 0 auto; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 18px 16px 14px; scroll-margin-top: 80px; }
-  .tc-top { display: grid; gap: 4px; margin: 0 0 10px; }
-  .tc-now { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
-  .tc-date { font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); white-space: nowrap; }
-  .tc-status { font-weight: 700; }
-  .tc-rule { margin: 0; font-size: var(--fs-small); color: var(--muted); }
-  .tc-rule .nw + .nw { margin-left: 1em; }
-  .today-card .sched-legend { margin-bottom: 4px; }
-  table.sched .is-today { background: rgba(79,111,91,.12); }
-  table.sched thead th.is-today { color: var(--accent); }
+  .panel { background: var(--white); border-radius: var(--r); padding: 28px; }
+  #access .panel { background: var(--light); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .note { color: var(--muted); font-size: var(--fs-small); margin: 12px 0 0; }
   .two { display: grid; gap: 24px; }
@@ -210,40 +215,45 @@
 
   /* カレンダー(自作) */
   .cal-wrap { display: grid; gap: 16px; }
-  .cal { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 10px; }
+  .cal { background: var(--white); border-radius: var(--r); padding: 14px 14px 10px; }
   .cal h4 { margin: 0 0 8px; font-size: var(--fs-body); text-align: center; }
   .cal table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: var(--fs-small); }
   .cal th { font-weight: 500; color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--line); }
-  .cal td { padding: 6px 0; border-radius: 3px; }
+  .cal td { padding: 6px 0; border-radius: 50%; }
   .cal td.today { outline: 2px solid var(--ink); outline-offset: -2px; font-weight: 700; }
-  .cal td.closed { background: var(--btn); color: var(--paper); font-weight: 700; }
+  .cal td.closed { background: var(--accent); color: var(--ink); font-weight: 700; }
   .legend { display: flex; gap: 14px; font-size: var(--fs-small); color: var(--muted); margin-top: 10px; }
-  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-  iframe.gcal { display: block; width: 100%; height: 480px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); overflow: hidden; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  iframe.gcal { display: block; width: 100%; height: 480px; border: 0; border-radius: var(--r); background: var(--white); overflow: hidden; }
 
-  iframe.map { width: 100%; height: 320px; border: 1px solid var(--line); border-radius: var(--r); }
+  iframe.map { width: 100%; height: 320px; border: 0; border-radius: var(--r); }
   dl.info { margin: 0; display: grid; grid-template-columns: 5.5em 1fr; gap: 8px 8px; }
   dl.info dt { color: var(--muted); }
   dl.info dd { margin: 0; }
 
-  footer { padding: 48px 0 100px; text-align: center; color: var(--muted); font-size: var(--fs-small); }
-  footer .name { color: var(--ink); font-weight: 700; font-size: var(--fs-h3); line-height: 1.5; letter-spacing: var(--ls-head); }
+  /* フッター(アクセント色) */
+  footer { background: var(--accent); color: var(--ink); padding: 40px 0 100px; text-align: center; font-size: var(--fs-small); }
+  footer .name { font-weight: 700; font-size: var(--fs-h3); line-height: 1.5; letter-spacing: var(--ls-head); }
 
-  .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; text-align: center; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); font-size: var(--fs-body); line-height: 1.5; }
+  .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; text-align: center; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); font-size: var(--fs-body); line-height: 1.5; box-shadow: 0 -4px 16px rgba(58,47,38,.10); }
   .callbar small { display: block; font-weight: 500; font-size: var(--fs-small); }
 
   @media (min-width: 760px) {
-    .hero { padding-top: 360px; }
-    .hero::before { height: 480px; }
-    .hero-card { padding: 44px 48px 48px; }
-    .today-area { margin-top: 32px; }
-    .today-card { padding: 26px 32px 20px; }
-    .tc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .hero { padding: 56px 0 200px; }
+    .hero::after { height: 72px; }
+    .hero-card { padding: 36px 40px 40px; }
+    .hero-card .sign-pc { display: block; }
+    .sign-sp { display: none; }
+    .hero h1 { font-size: 56px; margin-bottom: 10px; }
+    .hero .lead { margin-bottom: 26px; }
+    .signboard .sb-tel { font-size: var(--fs-h2); }
+    .today-area { margin-top: -150px; }
+    .today-card { max-width: 560px; margin-left: auto; padding: 24px 28px 16px; }
+    .tc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .tc-now { flex-direction: column; }
     .tc-rule { text-align: right; flex: none; }
     .tc-rule .nw { display: block; }
     .tc-rule .nw + .nw { margin-left: 0; }
-    .hero h1 { font-size: 56px; margin-bottom: 18px; }
-    .signboard .sb-tel { font-size: var(--fs-h2); }
     .points { grid-template-columns: repeat(3, 1fr); border-top: 0; border-left: 1px solid var(--line); max-width: 960px; }
     .point { border-bottom: 0; border-right: 1px solid var(--line); padding: 8px 28px; }
     section { padding: 88px 0; }
@@ -253,43 +263,39 @@
     .cal { padding: 20px 22px 16px; }
     .cal h4 { font-size: var(--fs-h3); margin-bottom: 12px; }
     .cal th { padding: 6px 0; }
-    .cal td { height: 54px; padding: 0; font-size: var(--fs-body); }
+    .cal td { height: 54px; padding: 0; font-size: var(--fs-body); border-radius: 8px; }
     iframe.gcal { height: 640px; }
     .access-grid { align-items: stretch; }
     .access-grid iframe.map { height: 100%; min-height: 320px; }
-    .tel-head { display: inline-block; padding: 6px 18px; border-radius: 4px; font-size: var(--fs-small); }
+    .tel-head { display: inline-block; padding: 6px 20px; border-radius: 999px; font-size: var(--fs-small); }
     .callbar { display: none; }
-    footer { padding-bottom: 36px; }
+    footer { padding-bottom: 40px; }
   }
-  /* PC(1024px以上):看板を横長に。左に名前、縦の線、右に案内 */
+  /* PC(1024px以上) */
   @media (min-width: 1024px) {
-    .signboard { max-width: 720px; padding: 40px 48px; display: flex; align-items: center; text-align: left; }
-    .signboard::before { inset: 10px; }
-    .signboard .sb-name { flex: none; font-size: 48px; margin: 0; padding: 0 36px 0 .2em; border-bottom: 0; border-right: 1px solid var(--line); align-self: stretch; display: flex; align-items: center; }
-    .sb-info { flex: 1; padding-left: 36px; }
-    .signboard .sb-tel { font-size: 26px; margin-top: 10px; }
-    .sb-caption { margin-bottom: 56px; }
     .hero h1 { font-size: 64px; }
   }
+  /* 広いPC(1200px以上):左に白いカード、右下に営業時間のカードを並べて重ねる */
+  @media (min-width: 1200px) {
+    .hero { padding-bottom: 120px; }
+    .today-area { margin-top: -260px; }
+  }
   @media (max-width: 759px) {
-    .menu-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+    .menu-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
     .menu-toggle span { display: block; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
     .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    nav.global { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 6px 20px 12px; font-size: var(--fs-body); }
+    nav.global { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--white); border-bottom: 1px solid var(--line); padding: 6px 20px 12px; font-size: var(--fs-body); }
     nav.global.open { display: flex; }
     nav.global a { padding: 13px 4px; color: var(--ink); border-bottom: 1px solid var(--line); }
     nav.global a:last-child { border-bottom: 0; }
-    .btn { font-size: var(--fs-body); padding: 12px 20px; }
-    .signboard { padding: 26px 20px 24px; }
+    .btn { font-size: var(--fs-body); padding: 11px 28px; }
     .hero .wrap, .today-area .wrap { padding: 0 12px; }
-    .hero-card { padding: 20px 10px 28px; }
+    .hero-card { margin: 0 auto; }
     .signboard { padding: 24px 14px 22px; }
-    .sb-caption { margin-bottom: 24px; }
-    .hero .lead { margin-bottom: 22px; }
     table.sched th.time { width: 4.6em; padding-left: 2px; font-size: var(--fs-small); line-height: 1.5; }
-    table.sched th, table.sched td { padding: 10px 0; }
+    table.sched th, table.sched td { padding: 9px 0; }
   }
 </style>
 </head>
@@ -315,6 +321,7 @@
   <div class="hero">
     <div class="wrap">
       <div class="hero-card">
+      <div class="sign-pc">
       <div class="signboard" aria-label="谷口整体の看板と同じ案内">
         <p class="sb-name">谷口整体</p>
         <div class="sb-info">
@@ -325,6 +332,7 @@
         </div>
       </div>
       <p class="sb-caption">お店の前の看板が目印です</p>
+      </div>
       <h1>身体を整える。</h1>
       <p class="lead"><span class="ib">日曜も営業</span><span class="ib"><span class="sep">／</span>店前に駐車場あり</span></p>
       <a class="btn" href="tel:0827322500">電話で予約する</a>
@@ -348,6 +356,19 @@
           </tbody>
         </table>
       </div>
+      <!-- スマホでは、営業時間のカードを先に見せるため、看板はカードの下に出す(PCではトップの白いカードの中) -->
+      <div class="sign-sp">
+        <div class="signboard" aria-label="谷口整体の看板と同じ案内">
+          <p class="sb-name">谷口整体</p>
+          <div class="sb-info">
+            <p>休診日:毎週火曜日</p>
+            <p>受付時間 <span class="nw">9:00〜12:00</span> / <span class="nw">13:00〜18:00</span></p>
+            <p>(要電話予約)</p>
+            <p class="sb-tel">TEL 0827-32-2500</p>
+          </div>
+        </div>
+        <p class="sb-caption">お店の前の看板が目印です</p>
+      </div>
     </div>
   </div>
 
@@ -359,15 +380,15 @@
       <p class="lead-p">岩国市南岩国町の整体院です。足ツボもあります。お身体の状態やお悩みを伺い、一人ひとりに合わせて丁寧に施術します。ご相談のみでもお受けします。</p>
       <div class="points">
         <div class="point">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="22" rx="2" fill="none" stroke="#2b2b2b" stroke-width="2.2"/><path d="M8 17 H32" stroke="#2b2b2b" stroke-width="2.2"/><path d="M15 7 V13 M25 7 V13" stroke="#2b2b2b" stroke-width="2.2"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="22" rx="2" fill="none" stroke="#d9902f" stroke-width="2.2"/><path d="M8 17 H32" stroke="#d9902f" stroke-width="2.2"/><path d="M15 7 V13 M25 7 V13" stroke="#d9902f" stroke-width="2.2"/></svg>
           <div><b>日曜営業</b><span>休診日:毎週火曜日</span></div>
         </div>
         <div class="point">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="#2b2b2b" stroke-width="2.2"/><path d="M16 27 V14 H21.5 A3.5 3.5 0 0 1 21.5 21 H16" fill="none" stroke="#2b2b2b" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="#d9902f" stroke-width="2.2"/><path d="M16 27 V14 H21.5 A3.5 3.5 0 0 1 21.5 21 H16" fill="none" stroke="#d9902f" stroke-width="2.2" stroke-linejoin="round"/></svg>
           <div><b>駐車場あり</b><span>店前に駐車可</span></div>
         </div>
         <div class="point">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 10 C13 22 18 29 30 29 L30 24.5 L24.5 22.5 L22.5 24.5 C19 23.5 16.5 21 15.5 17.5 L17.5 15.5 L15.5 10 Z" fill="none" stroke="#2b2b2b" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 10 C13 22 18 29 30 29 L30 24.5 L24.5 22.5 L22.5 24.5 C19 23.5 16.5 21 15.5 17.5 L17.5 15.5 L15.5 10 Z" fill="none" stroke="#d9902f" stroke-width="2.2" stroke-linejoin="round"/></svg>
           <div><b>要予約(お電話にて)</b><span class="nw">0827-32-2500</span></div>
         </div>
       </div>
@@ -375,9 +396,7 @@
     </div>
   </section>
 
-  <div class="dots" aria-hidden="true"></div>
-
-  <section id="menu">
+  <section id="menu" class="bg-light">
     <div class="wrap">
       <p class="sec-en">Menu</p>
       <h2>施術・料金</h2>
@@ -401,8 +420,6 @@
       </div>
     </div>
   </section>
-
-  <div class="dots" aria-hidden="true"></div>
 
   <section id="faq">
     <div class="wrap">
@@ -437,9 +454,7 @@
     </div>
   </section>
 
-  <div class="dots" aria-hidden="true"></div>
-
-  <section id="hours">
+  <section id="hours" class="bg-light">
     <div class="wrap">
       <p class="sec-en">Hours</p>
       <h2>営業時間・休診日</h2>
@@ -451,7 +466,7 @@
         <div>
           <div class="cal-wrap" id="cal-wrap"></div>
           <div class="legend" id="cal-legend">
-            <span><i style="background:var(--btn)"></i>休診日</span>
+            <span><i style="background:var(--accent)"></i>休診日</span>
             <span><i style="outline:2px solid var(--ink);outline-offset:-2px"></i>本日</span>
           </div>
           <p class="note" id="cal-note">毎週火曜日は休診です。</p>
@@ -459,8 +474,6 @@
       </div>
     </div>
   </section>
-
-  <div class="dots" aria-hidden="true"></div>
 
   <section id="access">
     <div class="wrap">
@@ -487,7 +500,6 @@
   </section>
 </main>
 
-<div class="dots" aria-hidden="true"></div>
 
 <footer>
   <div class="wrap">
@@ -516,7 +528,7 @@
 
     if (GOOGLE_CALENDAR_ID) {
       var src = 'https://calendar.google.com/calendar/embed?height=640&wkst=1&ctz=Asia%2FTokyo&hl=ja&bgcolor=%23ffffff'
-        + '&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=MONTH&color=%234f6f5b'
+        + '&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=MONTH&color=%23d9902f'
         + '&src=' + encodeURIComponent(GOOGLE_CALENDAR_ID);
       wrap.style.display = 'block';
       wrap.innerHTML = '<iframe class="gcal" title="休診日のカレンダー" loading="lazy" src="' + src + '"></iframe>';
