@@ -201,6 +201,18 @@
   table.sched td.on { color: var(--ink); }
   table.sched td.off { color: var(--off); }
   .sched-foot { margin: 14px 0 0; }
+
+  /* 営業時間のカード(ヒーローの写真の下のほうに重ねる) */
+  .today-area { position: relative; z-index: 2; margin-top: -48px; }
+  .today-card { background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 18px 16px 14px; scroll-margin-top: 80px; }
+  .tc-top { display: grid; gap: 4px; margin: 0 0 10px; }
+  .tc-now { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
+  .tc-date { font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: var(--ls-head); white-space: nowrap; }
+  .tc-status { font-weight: 700; }
+  .tc-rule { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+  .tc-rule .nw + .nw { margin-left: 1em; }
+  .today-card .sched-legend { margin-bottom: 4px; }
+  table.sched .is-today { background: rgba(216,205,187,.55); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .note { color: var(--muted); font-size: var(--fs-small); margin: 12px 0 0; }
   .two { display: grid; gap: 18px; }
@@ -231,7 +243,13 @@
   .callbar small { display: block; font-weight: 500; font-size: var(--fs-small); }
 
   @media (min-width: 760px) {
-    .hero { padding: 80px 0 96px; }
+    .hero { padding: 80px 0 200px; }
+    .today-area { margin-top: -132px; }
+    .today-card { max-width: 640px; margin-left: auto; padding: 22px 26px 16px; }
+    .tc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .tc-rule { text-align: right; flex: none; }
+    .tc-rule .nw { display: block; }
+    .tc-rule .nw + .nw { margin-left: 0; }
     .hero h1 { font-size: 56px; margin-bottom: 18px; }
     .signboard .sb-tel { font-size: var(--fs-h2); }
     .about-grid { grid-template-columns: 1.3fr 1fr; gap: 56px; }
@@ -272,7 +290,9 @@
     nav.global a:last-child { border-bottom: 0; }
     .btn { font-size: var(--fs-body); padding: 12px 20px; }
     .signboard { padding: 26px 20px 24px; }
-    #hours .panel { padding: 18px 12px; }
+    .hero { min-height: 0; padding: 28px 0 72px; }
+    .sb-caption { margin-bottom: 20px; }
+    .hero .lead { margin-bottom: 18px; }
     table.sched th.time { width: 4.6em; padding-left: 2px; font-size: var(--fs-small); line-height: 1.5; }
     table.sched th, table.sched td { padding: 10px 0; }
   }
@@ -312,6 +332,25 @@
       <h1>身体を整える。</h1>
       <p class="lead"><span class="ib">日曜も営業</span><span class="ib"><span class="sep">／</span>店前に駐車場あり</span></p>
       <a class="btn" href="tel:0827322500">電話で予約する</a>
+    </div>
+  </div>
+
+  <div class="today-area">
+    <div class="wrap">
+      <div class="today-card" id="today" aria-label="営業時間">
+        <div class="tc-top">
+          <p class="tc-now" id="tc-now" hidden><span class="tc-date" id="tc-date"></span><span class="tc-status" id="tc-status"></span></p>
+          <p class="tc-rule"><span class="nw">休診日:毎週火曜日</span><span class="nw">要予約(お電話にて)</span></p>
+        </div>
+        <p class="sched-legend"><span class="on">●</span> 営業　<span class="off">／</span> 休診</p>
+        <table class="sched" id="sched">
+          <thead><tr><th scope="col" class="time"><span class="sr">営業時間</span></th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" class="time"><span class="nw">9:00</span>〜<wbr><span class="nw">12:00</span></th><td class="on" aria-label="営業">●</td><td class="off" aria-label="休診">／</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td></tr>
+          <tr><th scope="row" class="time"><span class="nw">13:00</span>〜<wbr><span class="nw">18:00</span></th><td class="on" aria-label="営業">●</td><td class="off" aria-label="休診">／</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -412,15 +451,7 @@
       <h2>営業時間・休診日</h2>
       <div class="stack">
         <div class="panel">
-          <p class="sched-legend"><span class="on">●</span> 営業　<span class="off">／</span> 休診</p>
-          <table class="sched">
-            <thead><tr><th scope="col" class="time"><span class="sr">営業時間</span></th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead>
-            <tbody>
-            <tr><th scope="row" class="time"><span class="nw">9:00</span>〜<wbr><span class="nw">12:00</span></th><td class="on" aria-label="営業">●</td><td class="off" aria-label="休診">／</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td></tr>
-            <tr><th scope="row" class="time"><span class="nw">13:00</span>〜<wbr><span class="nw">18:00</span></th><td class="on" aria-label="営業">●</td><td class="off" aria-label="休診">／</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td><td class="on" aria-label="営業">●</td></tr>
-            </tbody>
-          </table>
-          <p class="sched-foot"><span class="nw">休診日:毎週火曜日</span>　<span class="nw">要予約(お電話にて)</span></p>
+          <p style="margin:0">曜日ごとの営業時間は、<a href="#today">ページ上部の営業時間の表</a>をご覧ください。</p>
           <p class="note">所用や年末年始等により、火曜日以外も休診の場合があります。休診日はカレンダーにてご確認ください。</p>
         </div>
         <div>
@@ -536,6 +567,24 @@
     if (CLOSED_DATES.length) {
       document.getElementById('cal-note').textContent = '色付きの日は休診日です(毎週火曜日および臨時休診)。';
     }
+  })();
+  // ─── 営業時間のカード:今日の日付・曜日と、今日の営業 ───
+  (function () {
+    // 日本時間の今日(海外から開いても、岩国の日付にする)
+    var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+    if (isNaN(now)) now = new Date();
+    var dow = now.getDay(); // 0=日, 1=月, 2=火 …
+    var wd = ['日', '月', '火', '水', '木', '金', '土'];
+    document.getElementById('tc-date').textContent =
+      '今日は ' + (now.getMonth() + 1) + '.' + now.getDate() + '(' + wd[dow] + ')';
+    document.getElementById('tc-status').textContent = (dow === 2)
+      ? '本日は休診日です'
+      : '本日の営業 9:00〜12:00 / 13:00〜18:00';
+    document.getElementById('tc-now').hidden = false;
+    // 表の今日の列を目立たせる(表は 月〜日 の順。1列目は時間)
+    var col = (dow + 6) % 7 + 2;
+    var cells = document.querySelectorAll('#sched tr > :nth-child(' + col + ')');
+    for (var i = 0; i < cells.length; i++) cells[i].classList.add('is-today');
   })();
   // ─── スマホのメニュー(三本線のボタン) ───
   (function () {
